@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Planful | Your body, your goals, your plan.</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://js.stripe.com/v3/"></script>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <nav>
+                <div class="logo">
+                    <img src="images/logo.jpg" alt="Planful Logo" class="logo-icon">
+                    Planful
+                </div>
+                <a href="#form" class="btn btn-outline">Get Started</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="container">
+                <div class="hero-content">
+                    <h1>Your body, your goals, <span class="accent">your plan.</span></h1>
+                    <p class="subtitle">A personalized nutrition strategy designed for you—delivered in 5 days for a flat $75.</p>
+                    <div class="social-proof">
+                        <span class="stat">1,400+ strategies delivered</span>
+                        <span class="divider">|</span>
+                        <span class="rating">4.9★ rating</span>
+                        <span class="divider">|</span>
+                        <span class="turnaround">5-day turnaround</span>
+                    </div>
+                    <a href="#form" class="btn btn-primary btn-large">Build My Plan</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="how-it-works">
+            <div class="container">
+                <h2>How it works</h2>
+                <div class="steps">
+                    <div class="step">
+                        <img src="images/step-1.jpg" alt="Share your details" class="step-img">
+                        <div class="step-number">1</div>
+                        <h3>Share your details</h3>
+                        <p>Fill out our detailed intake form about your goals, habits, and preferences.</p>
+                    </div>
+                    <div class="step">
+                        <img src="images/step-2.jpg" alt="One-time payment" class="step-img">
+                        <div class="step-number">2</div>
+                        <h3>One-time payment</h3>
+                        <p>A flat $75 fee. No subscriptions, no hidden costs, no generic PDFs.</p>
+                    </div>
+                    <div class="step">
+                        <img src="images/step-3.jpg" alt="Receive your strategy" class="step-img">
+                        <div class="step-number">3</div>
+                        <h3>Receive your strategy</h3>
+                        <p>Our experts build your custom nutrition plan and deliver it to your inbox within 5 business days.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="form" class="intake-section">
+            <div class="container">
+                <div class="form-card">
+                    <h2>Start Your Nutrition Strategy</h2>
+                    <p>Tell us about yourself so we can build the perfect plan.</p>
+                    
+                    <form id="intake-form">
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="name">Full Name</label>
+                                <input type="text" id="name" name="name" required placeholder="Jane Doe">
+                            </div>
+                            <div class="form-group">
+                                <label for="email">Email Address</label>
+                                <input type="email" id="email" name="email" required placeholder="jane@example.com">
+                            </div>
+                            <div class="form-group">
+                                <label for="age">Age</label>
+                                <input type="number" id="age" name="age" required min="18" max="120">
+                            </div>
+                            <div class="form-group">
+                                <label for="sex">Sex</label>
+                                <select id="sex" name="sex" required>
+                                    <option value="" disabled selected>Select...</option>
+                                    <option value="female">Female</option>
+                                    <option value="male">Male</option>
+                                    <option value="other">Other / Prefer not to say</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="goal">Primary Goal</label>
+                            <select id="goal" name="goal" required>
+                                <option value="" disabled selected>What are you looking to achieve?</option>
+                                <option value="weight-loss">Weight Loss</option>
+                                <option value="muscle-gain">Muscle Gain</option>
+                                <option value="maintenance">Maintenance & Healthy Living</option>
+                                <option value="performance">Athletic Performance</option>
+                                <option value="condition-management">Managing a Health Condition</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Dietary Restrictions</label>
+                            <div class="checkbox-grid">
+                                <label class="checkbox-label"><input type="checkbox" name="restrictions" value="vegetarian"> Vegetarian</label>
+                                <label class="checkbox-label"><input type="checkbox" name="restrictions" value="vegan"> Vegan</label>
+                                <label class="checkbox-label"><input type="checkbox" name="restrictions" value="gluten-free"> Gluten-Free</label>
+                                <label class="checkbox-label"><input type="checkbox" name="restrictions" value="dairy-free"> Dairy-Free</label>
+                                <label class="checkbox-label"><input type="checkbox" name="restrictions" value="keto"> Keto</label>
+                                <label class="checkbox-label"><input type="checkbox" name="restrictions" value="paleo"> Paleo</label>
+                                <label class="checkbox-label"><input type="checkbox" name="restrictions" value="nut-allergy"> Nut Allergy</label>
+                                <label class="checkbox-label"><input type="checkbox" name="restrictions" value="none"> None</label>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="habits">Describe your current eating habits</label>
+                            <textarea id="habits" name="habits" rows="4" required placeholder="What do you typically eat in a day? Any specific cravings or dislikes?"></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="history">Health history & additional notes (optional)</label>
+                            <textarea id="history" name="history" rows="3" placeholder="Any medical conditions or specific details we should know?"></textarea>
+                        </div>
+
+                        <div class="payment-bar">
+                            <div class="price-info">
+                                <span class="price-label">Total Investment</span>
+                                <span class="price-amount">$75</span>
+                            </div>
+                            <div class="payment-action">
+                                <button type="submit" id="submit-button" class="btn btn-primary">
+                                    <span id="button-text">Pay & Submit</span>
+                                    <div class="spinner hidden" id="spinner"></div>
+                                </button>
+                                <div class="card-icons">
+                                    <img src="https://js.stripe.com/v3/fingerprinted/img/visa-7ad057.svg" alt="Visa">
+                                    <img src="https://js.stripe.com/v3/fingerprinted/img/mastercard-4d884a.svg" alt="Mastercard">
+                                    <img src="https://js.stripe.com/v3/fingerprinted/img/amex-a49776.svg" alt="Amex">
+                                </div>
+                            </div>
+                        </div>
+                        <p class="trust-signal">Secure checkout powered by Stripe. Your data is never shared.</p>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 Planful. Your body, your goals, your plan.</p>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
